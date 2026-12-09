@@ -1,0 +1,218 @@
+
+body {background-color: #B786A9;
+ margin: 0; /* an alle Seiten schliessend */
+}
+
+ header {
+  background-color: white;
+  height: 75px;
+  display: flex; /* Logo und Links nebeneinander */
+  align-items: center;
+  justify-content: space-between; /* Logo und Links an die Seiten verteilt */
+  padding: 0 50px; /* Rand, 0=oben&unten 50=rechts&links */
+  font-family: "Reenie Beanie", sans-serif;
+  font-size: 25px;
+ }
+
+.logo{
+ display: flex;
+ align-items: center;
+ gap: 12px;
+ font-family: "Reenie Beanie", sans-serif;
+ font-size: 25px;
+ color: #1C1C1C;
+ -webkit-text-stroke: 1.5px black;
+ text-decoration: none;
+}
+
+
+.logotext:hover {
+ color: #B786A9;
+ -webkit-text-stroke: 1.5px #B786A9;
+}
+
+.logo img {
+ height: 10px;
+}
+
+nav { /* Drei Elemente als ganzes */
+  display: flex;
+  gap: 100px;
+ }
+
+ nav a{ /* links spezifisch als Textelement */
+  text-decoration: none;
+  color: #1C1C1C;
+  -webkit-text-stroke: 1.5px black; /* text fett manuell */
+ }
+
+ nav a:hover {
+  color: #B786A9;
+  -webkit-text-stroke: 1.5px #B786A9;
+ }
+
+.WelcomepageV1 {
+ display: flex;
+ margin-left: 75px;
+ margin-right: 75px;
+ gap: 200px;
+}
+
+h1 {
+ font-family: "BBH Bartle", sans-serif;
+ font-size: 60px;
+ color: #1C1C1C;
+ margin-top: 60px;
+ margin-bottom: 90px;
+}
+
+.linkeSeite {
+ width: 400px;
+}
+
+ .Lauftext{
+  font-family: Acme-Regular, sans-serif;
+  font-size: 25px;
+  color: white;
+ }
+
+.darkmode-button {
+ background-color: #1C1C1C;
+ color: #B786A9;
+ font-family: "BBH Bartle", sans-serif;
+ font-size: 30px;
+ border: none;
+ border-radius: 25px;
+ margin-top: 75px;
+ padding: 5px;
+ padding-left: 20px;
+ padding-right: 20px;
+ cursor: pointer;
+}
+
+.darkmode-button:hover {
+ background-color: #1C1C1C;
+color: white;
+}
+
+.Magnetwand {
+width: 55%;
+ height: auto;
+ margin-top: 200px;
+ margin-right: 75px;
+}
+
+.WelcompageV2 {
+ display: flex;
+ gap: 150px;
+ margin-top: 100px;
+ margin-right: 250px;
+}
+
+.Kühlschrank {
+ width: 45%;
+ margin-left: 100px;
+}
+
+.Middle-right{
+ display: flex;
+ flex-direction: column;
+ margin-top: 125px;
+ text-align: center;
+ gap: 20px;
+}
+
+.Zahl{
+ font-family: "Reenie Beanie", sans-serif;
+ font-size: 90px;
+ color: #1C1C1C;
+}
+
+.Bezeichnung{
+ font-family: "BBH Bartle";
+ font-size: 30px;
+ color: #1C1C1C;
+}
+
+.Stat-text {
+ font-family: "BBH Bartle", sans-serif;
+ font-size: 30px;
+}
+
+.Detail-Button {
+ background-color: #1C1C1C;
+ color: #B786A9;
+ font-family: "BBH Bartle", sans-serif;
+ font-size: 30px;
+ border: none;
+ border-radius: 25px;
+ margin-top: 75px;
+ padding: 5px;
+ padding-left: 20px;
+ padding-right: 20px;
+ cursor: pointer;
+}
+
+.Detail-Button:hover {
+ background-color: #1C1C1C;
+ color: white;
+}
+
+.Zwischentitel{
+ text-align: right;
+ margin-right: 75px;
+}
+
+.ButWhy{
+ font-family: Acme-Regular, sans-serif;
+ font-size: 25px;
+ color: white;
+ margin: 75px;
+}
+
+.Impressum{
+ background-color: #1C1C1C;
+ color: #B786A9;
+ padding-left: 75px;
+ padding-right: 75px;
+}
+
+.Impressumtitle{ /* Weil h1 eigentlich als black definiert*/
+ color: #B786A9;
+ padding-top: 25px;
+ margin-bottom: 0; /* weil h1 höheren margin wert hat */
+}
+
+.Linie{
+ background-color: #B786A9;
+ height: 2px;
+ width: 100%;
+ border: none;
+ margin-left: 0;
+ margin-right: 0;
+}
+
+h2{
+ font-family: Acme-Regular, sans-serif;
+ font-size: 30px;
+ margin-bottom: 75px;
+}
+
+.Impressumtext{
+ font-family: Acme-Regular, sans-serif;
+ font-size: 25px;
+ color: #B786A9;
+ padding-bottom: 50px;
+
+ .contacts{
+  text-align: right;
+}
+
+.Impressumabtme{
+ display: flex;
+ justify-content: space-between;
+}
+
+.Thiswebsite{
+margin-top: 50px;
+}
