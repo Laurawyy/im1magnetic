@@ -1,15 +1,21 @@
 
-body {background-color: #B786A9;
+ :root {
+  --pink: #B786A9;
+  --black: #1C1C1C;
+  --white: #F9FAFC;
+ }
+
+body {background-color: var(--pink);
  margin: 0; /* an alle Seiten schliessend */
 }
 
  header {
-  background-color: white;
+  background-color: var(--white);
   height: 75px;
   display: flex; /* Logo und Links nebeneinander */
   align-items: center;
   justify-content: space-between; /* Logo und Links an die Seiten verteilt */
-  padding: 0 50px; /* Rand, 0=oben&unten 50=rechts&links */
+  padding: 0 35px; /* Rand, 0=oben&unten 50=rechts&links */
   font-family: "Reenie Beanie", sans-serif;
   font-size: 25px;
  }
@@ -20,19 +26,18 @@ body {background-color: #B786A9;
  gap: 12px;
  font-family: "Reenie Beanie", sans-serif;
  font-size: 25px;
- color: #1C1C1C;
+ color: var(--black);
  -webkit-text-stroke: 1.5px black;
  text-decoration: none;
 }
 
-
-.logotext:hover {
- color: #B786A9;
- -webkit-text-stroke: 1.5px #B786A9;
+.logo-text:hover {
+ color: var(--pink);
+ -webkit-text-stroke: 1.5px var(--pink);
 }
 
 .logo img {
- height: 10px;
+ height: 50px;
 }
 
 nav { /* Drei Elemente als ganzes */
@@ -42,149 +47,147 @@ nav { /* Drei Elemente als ganzes */
 
  nav a{ /* links spezifisch als Textelement */
   text-decoration: none;
-  color: #1C1C1C;
+  color: var(--black);
   -webkit-text-stroke: 1.5px black; /* text fett manuell */
  }
 
  nav a:hover {
-  color: #B786A9;
-  -webkit-text-stroke: 1.5px #B786A9;
+  color: var(--pink);
+  -webkit-text-stroke: 1.5px var(--pink);
  }
 
-.WelcomepageV1 {
+.hero-section {
  display: flex;
+ align-items: flex-start;
+ justify-content: space-between;
  margin-left: 75px;
- margin-right: 75px;
- gap: 200px;
+ margin-right: 5%;
 }
 
-h1 {
+h1, h2 {
  font-family: "BBH Bartle", sans-serif;
  font-size: 60px;
- color: #1C1C1C;
- margin-top: 60px;
- margin-bottom: 90px;
+ color: var(--black);
+ margin: 50px 0 90px;
 }
 
-.linkeSeite {
+.hero-content {
  width: 400px;
 }
 
- .Lauftext{
+ .hero-text{
   font-family: Acme-Regular, sans-serif;
-  font-size: 25px;
-  color: white;
+  font-size: 30px;
+  color: var(--white);
+  max-width: 400px;
  }
 
-.darkmode-button {
- background-color: #1C1C1C;
- color: #B786A9;
+.darkmode-button,
+.detail-button,
+.send-button {
+ background-color: var(--black);
+ color: var(--pink);
  font-family: "BBH Bartle", sans-serif;
  font-size: 30px;
  border: none;
  border-radius: 25px;
- margin-top: 75px;
- padding: 5px;
- padding-left: 20px;
- padding-right: 20px;
+ padding: 5px 20px;
  cursor: pointer;
 }
 
-.darkmode-button:hover {
- background-color: #1C1C1C;
-color: white;
+.darkmode-button {
+ margin-top: 25px;
 }
 
-.Magnetwand {
-width: 55%;
+.darkmode-button:hover,
+.detail-button:hover,
+.send-button:hover {
+ background-color: var(--black);
+color: var(--white);
+}
+
+ .board {
+  width: 50%;
+  min-width: 350px;
+  height: auto;
+  margin-top: 220px;
+  align-self: flex-end;
+  flex-shrink: 1;
+ }
+
+ .collection-section {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 200px 5% 0;
+  gap: 20%;
+ }
+
+ .collection-content {
+  width: max-content;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+ }
+
+.fridge {
+ width: 30%;
  height: auto;
- margin-top: 200px;
- margin-right: 75px;
 }
 
-.WelcompageV2 {
- display: flex;
- gap: 150px;
- margin-top: 100px;
- margin-right: 250px;
-}
-
-.Kühlschrank {
- width: 45%;
- margin-left: 100px;
-}
-
-.Middle-right{
- display: flex;
- flex-direction: column;
- margin-top: 125px;
- text-align: center;
- gap: 20px;
-}
-
-.Zahl{
+.stat-value{
  font-family: "Reenie Beanie", sans-serif;
  font-size: 90px;
- color: #1C1C1C;
+ color: var(--black);
 }
 
-.Bezeichnung{
- font-family: "BBH Bartle";
- font-size: 30px;
- color: #1C1C1C;
-}
-
-.Stat-text {
+.stat-label{
  font-family: "BBH Bartle", sans-serif;
  font-size: 30px;
+ color: var(--black);
 }
 
-.Detail-Button {
- background-color: #1C1C1C;
- color: #B786A9;
- font-family: "BBH Bartle", sans-serif;
- font-size: 30px;
- border: none;
- border-radius: 25px;
+.detail-button,
+.send-button {
  margin-top: 75px;
- padding: 5px;
- padding-left: 20px;
- padding-right: 20px;
- cursor: pointer;
 }
 
-.Detail-Button:hover {
- background-color: #1C1C1C;
- color: white;
-}
+ .detail-button {
+  text-decoration: none;
+  white-space: nowrap;
+  width: max-content;
+  align-self: center;
+  padding: 5px 30px;
+ }
 
-.Zwischentitel{
+.story-title{
  text-align: right;
- margin-right: 75px;
+ margin: 150px 75px 0;
 }
 
-.ButWhy{
+.story-text{
  font-family: Acme-Regular, sans-serif;
  font-size: 25px;
- color: white;
- margin: 75px;
+ color: var(--white);
+ margin: 75px 75px 150px;
 }
 
-.Impressum{
- background-color: #1C1C1C;
- color: #B786A9;
+.legal-notice{
+ background-color: var(--black);
+ color: var(--pink);
  padding-left: 75px;
  padding-right: 75px;
 }
 
-.Impressumtitle{ /* Weil h1 eigentlich als black definiert*/
- color: #B786A9;
+.legal-title{ /* Weil h1 eigentlich als black definiert*/
+ color: var(--pink);
  padding-top: 25px;
  margin-bottom: 0; /* weil h1 höheren margin wert hat */
 }
 
-.Linie{
- background-color: #B786A9;
+.legal-divider{
+ background-color: var(--pink);
  height: 2px;
  width: 100%;
  border: none;
@@ -192,27 +195,228 @@ width: 55%;
  margin-right: 0;
 }
 
-h2{
+h3{
  font-family: Acme-Regular, sans-serif;
  font-size: 30px;
  margin-bottom: 75px;
 }
 
-.Impressumtext{
+.legal-content{
  font-family: Acme-Regular, sans-serif;
  font-size: 25px;
- color: #B786A9;
+ color: var(--pink);
  padding-bottom: 50px;
+}
 
- .contacts{
+ .contact-info{
   text-align: right;
 }
 
-.Impressumabtme{
+.contact-details{
  display: flex;
  justify-content: space-between;
+ font-style: normal; /* bei <adress> automatisch kursiv */
 }
 
-.Thiswebsite{
-margin-top: 50px;
+ .project-notice{
+  margin-top: 50px;
+ }
+
+.header2{
+ background-color: var(--pink);
 }
+
+.header2 nav a:hover {
+ color: var(--white);
+ -webkit-text-stroke: 1.5px var(--white);
+}
+
+.header2 .logotext:hover {
+ color: var(--white);
+ -webkit-text-stroke: 1.5px var(--white);
+}
+
+ .mycollection{
+  margin-left: 75px;
+ }
+
+ .backgroundCollection{
+  width: 100%;
+  position: absolute; /* Elemente können davor liegen*/
+  z-index: -1; /* Eine Ebene nach hinten*/
+ }
+
+ .ImpressumCollection{
+  background-color: var(--pink);
+  padding-left: 75px;
+  padding-right: 75px;
+ }
+
+ .ImpressumCollection .Impressumtext{
+  color: var(--black);
+ }
+
+.ImpressumCollection .Impressumtitle{
+ color: var(--black);
+}
+
+.ImpressumCollection .Linie{
+ background-color: var(--black);
+}
+
+.Abt-Contact {
+ text-align: center;
+}
+
+ .MagnetwandAbout {
+  display: block;
+  margin: auto;
+  width: 100%;
+  max-width: 1000px;
+  height: auto;
+ }
+
+.ImpressumAbtContact{
+ background-color: var(--black);
+ padding-left: 75px;
+ padding-right: 75px;
+}
+
+.ImpressumAbtContact .Impressumtext{
+ color: var(--white);
+}
+
+.ImpressumAbtContact .Impressumtitle{
+ color: var(--white);
+}
+
+.ImpressumAbtContact .Linie{
+ background-color: var(--white);
+}
+
+ @media (max-width: 960px) {
+
+  .hero-section {
+   flex-direction: column;
+   gap: 30px;
+   margin-right: 75px;
+  }
+
+  h1 {
+   margin: 35px 0 35px
+  }
+
+  h2{
+   font-size: 40px;
+  }
+
+  .board {
+   width: 100%;
+   margin-top: 20px;
+  }
+
+  .fridge{
+   width: 40%;
+   height: auto;
+  }
+
+  .collection-section {
+   justify-content: center;
+   margin-top: 100px;
+   gap: 10%;
+  }
+
+  .legal-notice {
+   padding-left: 75px;
+   padding-right: 75px;
+  }
+
+ }
+
+ @media (max-width: 750px) {
+
+  header {
+   font-size: 20px;
+  }
+
+  .logo {
+   font-size: 20px;
+  }
+
+  nav {
+   gap: 25px;
+   flex-shrink: 10;
+  }
+
+  nav a {
+   white-space: nowrap;
+  }
+
+  h1 {
+   font-size: 40px;
+  }
+
+  h2 {
+   font-size: 35px;
+  }
+
+  .hero-section{
+   margin: 0 25px 0 25px;
+  }
+
+  .hero-content{
+   width: 100%;
+  }
+
+  .hero-text{
+   font-size: 25px;
+  }
+
+  .board{
+   margin-top: 25px;
+  }
+
+  .fridge{
+   width: 350px;
+   max-width: 500px;
+   margin-top: 50px;
+  }
+
+  .collection-section {
+   flex-direction: column-reverse;
+   margin: 25px 75px 0;
+   gap: 40px;
+  }
+
+  .stat-value {
+   font-size: 120px;
+  }
+
+  .stat-label {
+   font-size: 30px;
+  }
+
+  .detail-button{
+   width: 85%;
+   height: auto;
+   font-size: 35px;
+   text-align: center;
+  }
+
+  .story-title {
+   text-align: right;
+   margin: 75px 25px 0;
+  }
+
+  .story-text {
+  margin: 40px 25px 0 25px;
+  }
+
+  .legal-notice {
+   padding-left: 25px;
+   padding-right: 25px;
+  }
+
+ }
+
+

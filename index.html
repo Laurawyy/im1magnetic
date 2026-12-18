@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de">
+<html lang="en">
 <head>
     <link rel="stylesheet" href="css/style.css">
     <meta charset="UTF-8">
@@ -10,114 +10,99 @@
 </head>
 
 <body>
-<header>
-    <a href="index.html" class="logo">
-        <img src ="logo.png" alt="Logo">
-        <p class="logotext">Museumswebsite</p>
-    </a>
+    <header>
+        <a href="index.html" class="logo">
+            <img src ="assets/Logo.png" alt="Logo">
+            <p class="logo-text">Museumswebsite</p>
+        </a>
 
-    <nav>
-        <a href="about.html">About me</a>
-        <a href="kontakt.html">Contact</a>
-        <a href="index.html">Legal notice</a>
-    </nav>
-</header>
+        <nav>
+           <a href="about-contact.html">About me</a>
+          <a href="about-contact.html#titlecontact">Contact</a>
+          <a href="index.html#legalnoticeIndex">Legal notice</a>
+        </nav>
+    </header>
 
-<div class="WelcomepageV1">
+    <main>
+        <section class="hero-section">
+            <div class="hero-content">
+                <h1>Souvenir<br>Magnets</h1>
+                <p class="hero-text">
+                  About three years ago, I started a
+                 very serious collection of
+                 souvenir magnets. From every
+                 foreign place I visit,
+                 I must bring a magnet back home.
+                 </p>
 
-    <div class="linkeSeite">
+                <button class="darkmode-button" onclick="toggleDarkmode()">
+                 Darkmode
+                </button>
+            </div>
+            <img class="board" src="assets/board.png" alt="Magnetic board showing polaroid-pictures and magnets">
+        </section>
 
-    <h1>Souvenir<br>Magnets</h1>
+        <section class="collection-section">
 
-    <p class="Lauftext">
-        About three years ago, I started a<br>
-        very serious collection of<br>
-        souvenir magnets. From every<br>
-        foreign place I visit,<br>
-        I must bring a magnet back home.
-    </p>
+             <img class="fridge" src="assets/fridge.png" alt="Fridge decorated with souvenir magnets">
 
-    <button class="darkmode-button" onclick="togleDarkmode">
-        Darkmode
-    </button>
+            <div class="collection-content">
 
-    </div>
+                <div class="statistics">
+                    <div class="stat-value">11</div>
+                    <div class="stat-label">Cities</div>
+                    <div class="stat-value">06</div>
+                    <div class="stat-label">Countries</div>
+                 </div>
 
-    <img class="Magnetwand" src="assets/Magnetwand.png">
+                <a href="Magnets.html" class="detail-button">
+                    My<br>Magnets<br>in Detail
+                </a>
+            </div>
+        </section>
 
-</div>
+        <section class="story-section">
+            <h2 class="story-title"> But why so many magnets?</h2>
+            <p class="story-text">
+                It’s probably very obvious that I love to travel. That, paired with my strong sense of
+                nostalgia, led to my collection of souvenir magnets. Not only are they cute and useful,
+                but they also remind me of lovely expieriences each time I look at them. I aim to build
+                a very big collection to look back on. I’m a big fan of physical souvenirs that hold
+                memories, rather than just pictures. Finding a cute magnet I actually like can be a
+                challenge, as many tourist shops sell pretty cheap souvenirs. Oftentimes, I really have
+                to go on a hunt to find a magnet I absolutely love. But it’s worth it every time!
+            </p>
+        </section>
+    </main>
 
-<div class="WelcompageV2">
+    <footer class="legal-notice" id="legalnoticeIndex">
 
-    <img class="Kühlschrank" src="assets/Kühlschrank.png">
+        <h2 class="legal-title">Legal Notice</h2>
+        <hr class="legal-divider">
 
-    <div class="Middle-right">
+        <div class="legal-content">
+            <h3>Responsible for content</h3>
 
-        <div class="Cities">
-            <div class="Zahl">11</div>
-            <div class="Bezeichnung">Cities</div>
+            <address class="contact-details">
+
+                <div class="postal-adress">
+                    Laura Wyss<br>
+                    3250 Lyss<br>
+                    Schweiz<br>
+                </div>
+
+                <div class="contact-info">
+                  laura.wyss@students.fhgr.ch<br>
+                  +41 77 434 29 55
+                </div>
+            </address>
+
+            <p class="project-notice">
+              This website is a school project, created in 2026 by Laura Wyss.
+              All content, text and images featured on this website were created by Laura Wyss.
+            </p>
         </div>
-
-        <div class="Countries">
-            <div class="Zahl">06</div>
-            <div class="Bezeichnung">Countries</div>
-        </div>
-
-        <button class="Detail-Button">
-            My Magnets in Detail
-        </button>
-
-    </div>
-
-</div>
-
-<div class="WelcompageV3">
-
-    <h1 class="Zwischentitel"> But why so many magnets?</h1>
-    <p class="ButWhy">
-        It’s probably very obvious that I love to travel. That, paired with my strong sense of
-        nostalgia, led to my collection of souvenir magnets. Not only are they cute and useful,
-        but they also remind me of lovely expieriences each time I look at them. I aim to build
-        a very big collection to look back on. I’m a big fan of physical souvenirs that hold
-        memories, rather than just pictures. Finding a cute magnet I actually like can be a
-        challenge, as many tourist shops sell pretty cheap souvenirs. Oftentimes, I really have
-        to go on a hunt to find a magnet I absolutely love. But it’s worth it every time!
-    </p>
-
-</div>
-
-<footer class="Impressum">
-
-    <h1 class="Impressumtitle">Legal Notice</h1>
-    <hr class="Linie">
-
-    <div class="Impressumtext">
-
-        <h2>Responsible for content</h2>
-
-        <div class="Impressumabtme">
-
-         <div class="Daten">
-            Laura Wyss<br>
-            3250 Lyss<br>
-            Schweiz<br>
-         </div>
-
-         <div class="contacts">
-             laura.wyss@students.fhgr.ch<br>
-             +41 77 434 29 55
-        </div>
-
-        </div>
-
-        <div class="Thiswebsite">
-            This website is a school project, created in 2026 by Laura Wyss.
-             All content, text and images featured on this website were created by Laura Wyss.
-        </div>
-
-    </div>
-
-</footer>
+    </footer>
 
 </body>
 
