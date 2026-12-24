@@ -1,422 +1,676 @@
-
- :root {
-  --pink: #B786A9;
-  --black: #1C1C1C;
-  --white: #F9FAFC;
- }
-
-body {background-color: var(--pink);
- margin: 0; /* an alle Seiten schliessend */
+@font-face {
+    font-family: "Reenie Beanie";
+    src: url("../fonts/ReenieBeanie-Regular.ttf") format("truetype"); /*format optional aber lädt so schneller*/
+    font-display: swap; /*während des ladens wird alternativschrift angezeigt*/
 }
 
- header {
-  background-color: var(--white);
-  height: 75px;
-  display: flex; /* Logo und Links nebeneinander */
-  align-items: center;
-  justify-content: space-between; /* Logo und Links an die Seiten verteilt */
-  padding: 0 35px; /* Rand, 0=oben&unten 50=rechts&links */
-  font-family: "Reenie Beanie", sans-serif;
-  font-size: 25px;
- }
-
-.logo{
- display: flex;
- align-items: center;
- gap: 12px;
- font-family: "Reenie Beanie", sans-serif;
- font-size: 25px;
- color: var(--black);
- -webkit-text-stroke: 1.5px black;
- text-decoration: none;
+@font-face {
+    font-family: "BBH Bartle";
+    src: url("../fonts/BBHBartle-Regular.ttf") format("truetype");
+    font-display: swap;
 }
 
-.logo-text:hover {
- color: var(--pink);
- -webkit-text-stroke: 1.5px var(--pink);
+@font-face {
+    font-family: "Acme-Regular";
+    src: url("../fonts/Acme-Regular.ttf") format("truetype");
+    font-display: swap;
 }
 
-.logo img {
- height: 50px;
+:root {
+    --pink: #B583A7;
+    --black: #1C1C1C;
+    --white: #FFFFFF;
+
+    --font-heading: "BBH Bartle", sans-serif;
+    --font-handwritten: "Reenie Beanie", sans-serif;
+    --font-body: "Acme-Regular", sans-serif;
 }
 
-nav { /* Drei Elemente als ganzes */
-  display: flex;
-  gap: 100px;
- }
+/* #1 basics */
 
- nav a{ /* links spezifisch als Textelement */
-  text-decoration: none;
-  color: var(--black);
-  -webkit-text-stroke: 1.5px black; /* text fett manuell */
- }
-
- nav a:hover {
-  color: var(--pink);
-  -webkit-text-stroke: 1.5px var(--pink);
- }
-
-.hero-section {
- display: flex;
- align-items: flex-start;
- justify-content: space-between;
- margin-left: 75px;
- margin-right: 5%;
+body {
+    background-color: var(--pink);
+    margin: 0; /* an alle Seiten schliessend */
+    font-family: var(--font-body);
 }
 
 h1, h2 {
- font-family: "BBH Bartle", sans-serif;
- font-size: 60px;
- color: var(--black);
- margin: 50px 0 90px;
+    font-family: var(--font-heading);
+    color: var(--black);
+    margin: 25px 0 90px;
 }
 
-.hero-content {
- width: 400px;
+h1 {
+    font-size: clamp(40px, 6vw, 60px);
 }
 
- .hero-text{
-  font-family: Acme-Regular, sans-serif;
-  font-size: 30px;
-  color: var(--white);
-  max-width: 400px;
- }
+h2 {
+    font-size: clamp(35px, 5vw, 60px);
+}
+
+h3 {
+    font-size: 30px;
+    margin-bottom: 75px;
+}
+
+
+/* #2 header und navigation */
+
+header {
+    background-color: var(--white);
+    height: 75px;
+    display: flex; /* Logo und Links nebeneinander */
+    align-items: center;
+    justify-content: space-between; /* Logo und Links an die Seiten verteilt */
+    padding: 0 35px; /* Innenabstand, 0=oben&unten 35=rechts&links */
+    font-family: var(--font-handwritten);
+    font-size: 25px;
+}
+
+.logo,
+nav a {
+    color: var(--black);
+    -webkit-text-stroke: 1.5px var(--black);
+    text-decoration: none;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-text:hover,
+nav a:hover {
+    color: var(--pink);
+    -webkit-text-stroke: 1.5px var(--pink);
+}
+
+.logo img {
+    height: 50px;
+}
+
+nav { /* Drei Elemente als ganzes */
+    display: flex;
+    gap: clamp(25px, 7vw, 100px);
+}
+
+.nav-group {
+    display: contents; /* items trotz gruppierung eigenständig behandeln, zb unterschied zu mobile */
+}
+
+.nav-slash {
+    display: none;
+}
+
+
+/* #3 buttons */
 
 .darkmode-button,
 .detail-button,
 .send-button {
- background-color: var(--black);
- color: var(--pink);
- font-family: "BBH Bartle", sans-serif;
- font-size: 30px;
- border: none;
- border-radius: 25px;
- padding: 5px 20px;
- cursor: pointer;
+    background-color: var(--black);
+    color: var(--pink);
+    font-family: var(--font-heading);
+    font-size: 30px;
+    border: none;
+    border-radius: 25px;
+    padding: 5px 20px;
+    cursor: pointer;
 }
 
 .darkmode-button {
- margin-top: 25px;
+    margin-top: 25px;
 }
 
 .darkmode-button:hover,
 .detail-button:hover,
 .send-button:hover {
- background-color: var(--black);
-color: var(--white);
-}
-
- .board {
-  width: 50%;
-  min-width: 350px;
-  height: auto;
-  margin-top: 220px;
-  align-self: flex-end;
-  flex-shrink: 1;
- }
-
- .collection-section {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin: 200px 5% 0;
-  gap: 20%;
- }
-
- .collection-content {
-  width: max-content;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
- }
-
-.fridge {
- width: 30%;
- height: auto;
-}
-
-.stat-value{
- font-family: "Reenie Beanie", sans-serif;
- font-size: 90px;
- color: var(--black);
-}
-
-.stat-label{
- font-family: "BBH Bartle", sans-serif;
- font-size: 30px;
- color: var(--black);
+    color: var(--white);
 }
 
 .detail-button,
 .send-button {
- margin-top: 75px;
+    margin-top: 75px;
 }
 
- .detail-button {
-  text-decoration: none;
-  white-space: nowrap;
-  width: max-content;
-  align-self: center;
-  padding: 5px 30px;
- }
-
-.story-title{
- text-align: right;
- margin: 150px 75px 0;
+.detail-button {
+    text-decoration: none;
+    white-space: nowrap;
+    width: max-content;
+    align-self: center;
+    padding: 5px 30px;
 }
 
-.story-text{
- font-family: Acme-Regular, sans-serif;
- font-size: 25px;
- color: var(--white);
- margin: 75px 75px 150px;
+/* #4 index.html startseite */
+
+.hero-section {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin: 20px 5% 75px;
 }
 
-.legal-notice{
- background-color: var(--black);
- color: var(--pink);
- padding-left: 75px;
- padding-right: 75px;
+.hero-content {
+    width: 400px;
+    flex-shrink: 0;
 }
 
-.legal-title{ /* Weil h1 eigentlich als black definiert*/
- color: var(--pink);
- padding-top: 25px;
- margin-bottom: 0; /* weil h1 höheren margin wert hat */
+.hero-text,
+.story-text {
+    color: var(--white);
 }
 
-.legal-divider{
- background-color: var(--pink);
- height: 2px;
- width: 100%;
- border: none;
- margin-left: 0;
- margin-right: 0;
+.hero-text {
+    font-size: 30px;
+    max-width: 400px;
 }
 
-h3{
- font-family: Acme-Regular, sans-serif;
- font-size: 30px;
- margin-bottom: 75px;
+.board {
+    width: 50%;
+    max-width: 600px;
+    min-width: 350px;
+    height: auto;
+    margin-top: 0;
+    align-self: flex-end;
+    transform: translateY(clamp(20px, 3vw, 60px)); /* verschiebt bild optisch entlang der Y achse, ohne layout zu beeinflussen */
 }
 
-.legal-content{
- font-family: Acme-Regular, sans-serif;
- font-size: 25px;
- color: var(--pink);
- padding-bottom: 50px;
+.collection-section {
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    margin: 150px 5% 0;
 }
 
- .contact-info{
-  text-align: right;
+.collection-content {
+    width: max-content;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
 }
 
-.contact-details{
- display: flex;
- justify-content: space-between;
- font-style: normal; /* bei <adress> automatisch kursiv */
+.fridge {
+    width: 30%;
+    max-width: 350px;
+    height: auto;
 }
 
- .project-notice{
-  margin-top: 50px;
- }
-
-.header2{
- background-color: var(--pink);
+.stat-value,
+.stat-label {
+    color: var(--black);
+    font-family: var(--font-handwritten);
 }
 
-.header2 nav a:hover {
- color: var(--white);
- -webkit-text-stroke: 1.5px var(--white);
+.stat-value {
+    font-size: 90px;
 }
 
-.header2 .logotext:hover {
- color: var(--white);
- -webkit-text-stroke: 1.5px var(--white);
+.stat-label {
+    font-size: 30px;
 }
 
- .mycollection{
-  margin-left: 75px;
- }
-
- .backgroundCollection{
-  width: 100%;
-  position: absolute; /* Elemente können davor liegen*/
-  z-index: -1; /* Eine Ebene nach hinten*/
- }
-
- .ImpressumCollection{
-  background-color: var(--pink);
-  padding-left: 75px;
-  padding-right: 75px;
- }
-
- .ImpressumCollection .Impressumtext{
-  color: var(--black);
- }
-
-.ImpressumCollection .Impressumtitle{
- color: var(--black);
+.story-title {
+    text-align: right;
+    margin: 150px 75px 0;
 }
 
-.ImpressumCollection .Linie{
- background-color: var(--black);
+.story-text {
+    font-size: 25px;
+    margin: 75px 75px 150px;
 }
+
+
+/* #5 legal notice */
+
+.legal-notice {
+    background-color: var(--black);
+    color: var(--pink);
+    padding-left: 75px;
+    padding-right: 75px;
+}
+
+.legal-title { /* Weil h1 eigentlich als black definiert */
+    color: inherit;
+    padding-top: 25px;
+    margin-bottom: 0; /* weil h1 höheren margin wert hat */
+}
+
+.legal-divider {
+    color: inherit;
+    background-color: currentColor;
+    height: 2px;
+    width: 100%;
+    border: none;
+    margin-left: 0;
+    margin-right: 0;
+}
+
+.legal-content {
+    font-size: 25px;
+    padding-bottom: 50px;
+}
+
+.contact-info {
+    text-align: right;
+}
+
+.contact-details {
+    display: flex;
+    justify-content: space-between;
+    font-style: normal; /* bei <adress> automatisch kursiv */
+}
+
+.project-notice {
+    margin-top: 50px;
+}
+
+/* #6 magnets.html collection seite */
+
+.header-collection {
+    background-color: var(--pink);
+}
+
+.header-collection nav a:hover,
+.header-collection .logo-text:hover {
+    color: var(--white);
+    -webkit-text-stroke: 1.5px var(--white);
+}
+
+.my-collection {
+    padding: 25px clamp(20px, 5vw, 75px);
+}
+
+.my-collection h1 {
+    text-align: center;
+}
+
+.collection-main {
+    background-image: url("../assets/background2.png");
+    background-size: cover;
+    background-position: center;
+    display: flow-root; /* verhindert einflüsse von margin */
+}
+
+.magnet-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 40px;
+    align-items: start;
+}
+
+.legal-notice-collection {
+    background-color: var(--pink);
+    color: var(--black);
+}
+
+
+/* #7 about/contact seite */
 
 .Abt-Contact {
- text-align: center;
+    text-align: center;
 }
 
- .MagnetwandAbout {
-  display: block;
-  margin: auto;
-  width: 100%;
-  max-width: 1000px;
-  height: auto;
- }
-
-.ImpressumAbtContact{
- background-color: var(--black);
- padding-left: 75px;
- padding-right: 75px;
+.MagnetwandAbout {
+    display: block;
+    margin: auto;
+    width: 100%;
+    max-width: 1000px;
+    height: auto;
 }
 
-.ImpressumAbtContact .Impressumtext{
- color: var(--white);
+.ImpressumAbtContact {
+    background-color: var(--black);
+    padding-left: 75px;
+    padding-right: 75px;
 }
 
-.ImpressumAbtContact .Impressumtitle{
- color: var(--white);
+.ImpressumAbtContact .Impressumtext {
+    color: var(--white);
 }
 
-.ImpressumAbtContact .Linie{
- background-color: var(--white);
+.ImpressumAbtContact .Impressumtitle {
+    color: var(--white);
 }
 
- @media (max-width: 960px) {
+.ImpressumAbtContact .Linie {
+    background-color: var(--white);
+}
 
-  .hero-section {
-   flex-direction: column;
-   gap: 30px;
-   margin-right: 75px;
-  }
 
-  h1 {
-   margin: 35px 0 35px
-  }
+/* #8 mediaqueries */
 
-  h2{
-   font-size: 40px;
-  }
+@media (display-mode: fullscreen) {
 
-  .board {
-   width: 100%;
-   margin-top: 20px;
-  }
+    h1 {
+        font-size: 70px;
+    }
 
-  .fridge{
-   width: 40%;
-   height: auto;
-  }
+    .hero-section {
+        margin-top: 50px;
+    }
 
-  .collection-section {
-   justify-content: center;
-   margin-top: 100px;
-   gap: 10%;
-  }
+    .hero-text {
+        margin-top: 125px;
+    }
 
-  .legal-notice {
-   padding-left: 75px;
-   padding-right: 75px;
-  }
+    .darkmode-button {
+        margin-top: 50px;
+    }
 
- }
+    .board {
+        margin-top: 250px;
+    }
 
- @media (max-width: 750px) {
+    .fridge {
+        max-width: none;
+    }
+}
 
-  header {
-   font-size: 20px;
-  }
+@media (max-width: 960px) {
 
-  .logo {
-   font-size: 20px;
-  }
+    .hero-section {
+        flex-direction: column;
+        gap: 30px;
+        margin-right: 75px;
+    }
 
-  nav {
-   gap: 25px;
-   flex-shrink: 10;
-  }
+    h1 {
+        margin: 35px 0;
+    }
 
-  nav a {
-   white-space: nowrap;
-  }
+    .hero-text{
+        font-size: clamp(25px, 3.3vw, 30px);
+    }
 
-  h1 {
-   font-size: 40px;
-  }
+    .board {
+        width: 100%;
+        margin-top: 30px;
+        transform: none;
+        align-self: start;
+    }
 
-  h2 {
-   font-size: 35px;
-  }
+    .fridge {
+        width: 40%;
+    }
 
-  .hero-section{
-   margin: 0 25px 0 25px;
-  }
+    .collection-section {
+        justify-content: center;
+        margin-top: 90px;
+        gap: 10%;
+    }
+}
 
-  .hero-content{
-   width: 100%;
-  }
+@media (max-width: 750px) {
 
-  .hero-text{
-   font-size: 25px;
-  }
+    header {
+        font-size: 20px;
+    }
 
-  .board{
-   margin-top: 25px;
-  }
+    nav {
+        gap: 25px;
+    }
 
-  .fridge{
-   width: 350px;
-   max-width: 500px;
-   margin-top: 50px;
-  }
+    nav a {
+        white-space: nowrap;
+    }
 
-  .collection-section {
-   flex-direction: column-reverse;
-   margin: 25px 75px 0;
-   gap: 40px;
-  }
+    .hero-section {
+        margin: 0 25px;
+    }
 
-  .stat-value {
-   font-size: 120px;
-  }
+    .hero-content {
+        width: 100%;
+    }
 
-  .stat-label {
-   font-size: 30px;
-  }
+    .hero-text {
+        font-size: clamp(20px, 3.5vw, 25px);
+    }
 
-  .detail-button{
-   width: 85%;
-   height: auto;
-   font-size: 35px;
-   text-align: center;
-  }
+    .board {
+        margin-top: 25px;
+    }
 
-  .story-title {
-   text-align: right;
-   margin: 75px 25px 0;
-  }
+    .fridge {
+        width: 350px;
+        max-width: 500px;
+        margin-top: 50px;
+    }
 
-  .story-text {
-  margin: 40px 25px 0 25px;
-  }
+    .collection-section {
+        flex-direction: column-reverse;
+        margin: 25px 75px 0;
+        gap: 40px;
+    }
 
-  .legal-notice {
-   padding-left: 25px;
-   padding-right: 25px;
-  }
+    .stat-value {
+        font-size: 120px;
+    }
 
- }
+    .detail-button {
+        width: 85%;
+        height: auto;
+        font-size: 35px;
+        text-align: center;
+    }
+
+    .story-title {
+        margin: 75px 25px 0;
+    }
+
+    .story-text {
+        margin: 40px 25px 75px;
+    }
+
+    .legal-notice {
+        padding: 0 25px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    header {
+        height: auto;
+        padding: 15px 20px;
+        justify-content: center;
+    }
+
+    .logo {
+        width: 24%;
+        justify-content: center;
+    }
+
+    .logo img {
+        height: 35px;
+    }
+
+    .logo-text {
+        display: none; /* blendet "Museumswebsite" aus */
+    }
+
+    nav {
+        flex: 1; /* nimmt den gesamten restlichen Platz im header ein */
+        min-width: 0;
+        align-items: center;
+        justify-content: space-evenly;
+        gap: 0; /* überschreibt wert vom 750 px */
+    }
+
+    nav a,
+    .nav-slash {
+        -webkit-text-stroke: 1px var(--black); /* macht text fetter */
+    }
+
+    nav a {
+        font-size: clamp(14px, 4vw, 20px);
+        text-align: center;
+    }
+
+    .nav-slash {
+        display: inline; /* slash anzeigen weil im desktop ausgeblendet*/
+        font-size: 16px;
+    }
+
+    nav a:hover {
+        -webkit-text-stroke: 0.3px var(--pink);
+    }
+
+    .nav-group { /* abt und contacts zusammengefasst */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 60%;
+        gap: 5px;
+        padding: 10px 5px;
+        border-inline: 1px solid var(--black); /* trennlinie */
+    }
+
+    nav > a { /* > wählt nur direkt a legal notice an, der rest ist ja nav group */
+        width: 40%;
+    }
+
+    h1 {
+        font-size: clamp(22px, 7vw, 32px);
+        margin: 0;
+    }
+
+    h2 {
+        font-size: clamp(20px, 6vw, 28px);
+    }
+
+    .hero-section {
+        align-items: center;
+        margin: 20px 30px 0;
+        gap: 25px;
+    }
+
+    .hero-content,
+    .collection-content {
+        display: contents;
+    }
+
+    .hero-section h1,
+    .hero-text {
+        width: 100%;
+    }
+
+    .hero-section h1 {
+        order: 1;
+    }
+
+    .hero-text {
+        font-size: 20px;
+        margin: 0;
+        order: 2;
+    }
+
+    .board {
+        min-width: 0;
+        margin: 0;
+        align-self: center;
+        order: 3;
+    }
+
+    .darkmode-button,
+    .detail-button {
+        width: 100%;
+        box-sizing: border-box; /* so ist padding in der box einbegriffen, anders bei content box */
+        font-size: clamp(18px, 5.5vw, 25px);
+        margin: 0;
+    }
+
+    .darkmode-button {
+        padding: 5px 15px;
+        order: 4;
+    }
+
+    .collection-section {
+        flex-direction: column;
+        margin: 50px 30px 0;
+        gap: 50px;
+    }
+
+    .statistics {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto auto;
+        grid-auto-flow: column;
+        gap: 0 20px;
+        width: 100%;
+        text-align: center;
+        order: 1;
+    }
+
+    .stat-value {
+        font-size: 65px;
+    }
+
+    .stat-label {
+        font-size: clamp(14px, 3.6vw, 18px);
+    }
+
+    .fridge {
+        width: 85%;
+        max-width: 350px;
+        margin: 0;
+        order: 2;
+    }
+
+    .detail-button {
+        padding: 15px 10px;
+        border-radius: 35px;
+        white-space: normal; /* erlaubt zeilenumbruch */
+        order: 3;
+    }
+
+    .story-title {
+        text-align: left;
+        margin: 75px 30px 0;
+    }
+
+    .story-text {
+        font-size: 20px;
+        margin: 25px 30px 60px;
+    }
+
+    .legal-notice {
+        padding: 0 20px;
+    }
+
+    .legal-title {
+        font-size: clamp(18px, 5vw, 24px);
+        margin: 0;
+    }
+
+    .legal-divider {
+        height: 1.5px;
+    }
+
+    .legal-content {
+        font-size: clamp(16px, 3.8vw, 18px);
+        padding-bottom: 40px;
+    }
+
+    h3 {
+        font-size: 18px;
+        margin-bottom: 25px;
+    }
+
+    .contact-details {
+        gap: 10px;
+    }
+
+    .postal-address {
+        border-right: 1px solid currentColor; /* trennlinie */
+        padding-right: 12px;
+        flex-shrink: 0;
+    }
+
+    .project-notice {
+        margin: 25px 0 0;
+    }
+}
+
 
 
