@@ -284,20 +284,31 @@ nav { /* Drei Elemente als ganzes */
 
 .my-collection h1 {
     text-align: center;
+    white-space: nowrap;
+    font-size: clamp(28px, 6vw, 60px);
+    margin: 25px;
 }
 
 .collection-main {
     background-image: url("../assets/background2.png");
     background-size: cover;
     background-position: center;
+    background-repeat: repeat-y;
     display: flow-root; /* verhindert einflüsse von margin */
 }
 
 .magnet-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    grid-template-columns: repeat(3, 1fr);
     gap: 40px;
     align-items: start;
+    margin-bottom: 75px;
+}
+
+.magnet-grid img {
+    width: 100%;
+    height: auto;
+    display: block;
 }
 
 .legal-notice-collection {
@@ -400,6 +411,11 @@ nav { /* Drei Elemente als ganzes */
         margin-top: 90px;
         gap: 10%;
     }
+
+    .magnet-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
 }
 
 @media (max-width: 750px) {
@@ -461,6 +477,10 @@ nav { /* Drei Elemente als ganzes */
 
     .story-text {
         margin: 40px 25px 75px;
+    }
+
+    .magnet-grid {
+        grid-template-columns: 1fr;
     }
 
     .legal-notice {
