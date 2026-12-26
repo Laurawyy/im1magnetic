@@ -40,12 +40,8 @@ h1, h2 {
     margin: 25px 0 90px;
 }
 
-h1 {
+h1, h2 {
     font-size: clamp(40px, 6vw, 60px);
-}
-
-h2 {
-    font-size: clamp(35px, 5vw, 60px);
 }
 
 h3 {
@@ -129,9 +125,13 @@ nav { /* Drei Elemente als ganzes */
     color: var(--white);
 }
 
-.detail-button,
-.send-button {
+.detail-button {
     margin-top: 75px;
+}
+
+.send-button {
+    margin: 25px 0 75px;
+    padding: 5px 50px;
 }
 
 .detail-button {
@@ -200,15 +200,16 @@ nav { /* Drei Elemente als ganzes */
 .stat-value,
 .stat-label {
     color: var(--black);
-    font-family: var(--font-handwritten);
 }
 
 .stat-value {
     font-size: 90px;
+    font-family: var(--font-handwritten);
 }
 
 .stat-label {
     font-size: 30px;
+    font-family: var(--font-heading);
 }
 
 .story-title {
@@ -278,23 +279,22 @@ nav { /* Drei Elemente als ganzes */
     -webkit-text-stroke: 1.5px var(--white);
 }
 
-.my-collection {
-    padding: 25px clamp(20px, 5vw, 75px);
-}
-
-.my-collection h1 {
+.collection-main h1 {
     text-align: center;
     white-space: nowrap;
-    font-size: clamp(28px, 6vw, 60px);
-    margin: 25px;
+    font-size: clamp(14px, 5vw, 60px);
+    margin: 40px 0 55px;
+    line-height: 1;
 }
 
 .collection-main {
-    background-image: url("../assets/background2.png");
-    background-size: cover;
-    background-position: center;
+    background-image: url("../assets/metalbackground.png");
+    background-size: 100% auto;
+    background-position: center top;
     background-repeat: repeat-y;
-    display: flow-root; /* verhindert einflüsse von margin */
+    display: flow-root;
+    padding: 25px clamp(20px, 5vw, 75px);
+    box-sizing: border-box;
 }
 
 .magnet-grid {
@@ -319,36 +319,99 @@ nav { /* Drei Elemente als ganzes */
 
 /* #7 about/contact seite */
 
-.Abt-Contact {
+.about-section h1 {
+    margin: 50px 0 25px;
+}
+
+.abt-contact {
     text-align: center;
 }
 
-.MagnetwandAbout {
-    display: block;
-    margin: auto;
-    width: 100%;
-    max-width: 1000px;
+.about-board {
+    width: calc(100% - clamp(10px, calc(50vw - 365px), 25vw));
     height: auto;
+    margin-bottom: 50px;
 }
 
-.ImpressumAbtContact {
-    background-color: var(--black);
-    padding-left: 75px;
-    padding-right: 75px;
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
 }
 
-.ImpressumAbtContact .Impressumtext {
-    color: var(--white);
+.contact-section h2 {
+    margin-bottom: 30px;
 }
 
-.ImpressumAbtContact .Impressumtitle {
-    color: var(--white);
+.contact-form {
+    width: 90%;
+    max-width: 1000px;
+    margin: auto;
 }
 
-.ImpressumAbtContact .Linie {
-    background-color: var(--white);
+.postcard {
+    background-color: #D9D9D9;
+    display: grid;
+    grid-template-columns: 58% 42%;
+    aspect-ratio: 8 / 5; /* definiert höhe und breite */
+    padding: 5%;
+    box-shadow: 3px 8px 12px rgba(0, 0, 0, 0.2);
+    font-family: var(--font-handwritten);
+    font-size: 30px;
+    color: var(--black);
 }
 
+.postcard-fields {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    padding-right: 35px;
+}
+
+.postcard-fields input,
+.postcard-fields textarea {
+    background-color: #E8E8E8;
+    color: var(--black);
+    font-family: var(--font-handwritten);
+    font-size: 25px;
+    border: none; /* bei input feldern*/
+    border-radius: 25px;
+    padding: 5px 15px;
+    margin-bottom: 15px;
+}
+
+.postcard-fields textarea {
+    border-radius: 50px;
+    padding: 20px;
+    resize: vertical;
+}
+
+.postcard-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border-left: 1px solid var(--black);
+    padding-left: 30px;
+}
+
+.stamp {
+    width: 30%;
+    aspect-ratio: 3 / 4;
+    border: 3px dotted var(--black);
+    align-self: flex-end;
+}
+
+.contact-links {
+    margin: auto 0;
+    width: 100%;
+}
+
+.contact-links p {
+    border-bottom: 1px solid var(--black);
+    margin: 15px 0;
+}
 
 /* #8 mediaqueries */
 
@@ -376,6 +439,7 @@ nav { /* Drei Elemente als ganzes */
 
     .fridge {
         max-width: none;
+        margin-top: 15px;
     }
 }
 
@@ -397,6 +461,7 @@ nav { /* Drei Elemente als ganzes */
 
     .board {
         width: 100%;
+        height: auto;
         margin-top: 30px;
         transform: none;
         align-self: start;
@@ -412,10 +477,13 @@ nav { /* Drei Elemente als ganzes */
         gap: 10%;
     }
 
+    .collection-main h1 {
+        font-size: clamp(40px, calc(11.43px + 3.81vw), 48px);
+    }
+
     .magnet-grid {
         grid-template-columns: repeat(2, 1fr);
     }
-
 }
 
 @media (max-width: 750px) {
@@ -479,8 +547,49 @@ nav { /* Drei Elemente als ganzes */
         margin: 40px 25px 75px;
     }
 
+    .collection-main h1 {
+        font-size: clamp(28px, calc(6.67px + 4.44vw), 40px);
+    }
+
     .magnet-grid {
         grid-template-columns: 1fr;
+    }
+
+    .contact-form {
+        width: calc(100% - 50px);
+    }
+
+    .postcard {
+        padding: 4%;
+        font-size: 22px;
+    }
+
+    .postcard-fields {
+        padding-right: 15px;
+    }
+
+    .postcard-fields input,
+    .postcard-fields textarea {
+        font-size: 20px;
+        padding: 5px 10px;
+        margin-bottom: 10px;
+    }
+
+    .postcard-fields textarea {
+        border-radius: 25px;
+    }
+
+    .postcard-info {
+        padding-left: 15px;
+    }
+
+    .contact-links p {
+        margin: 10px 0;
+    }
+
+    .contact-form .send-button {
+        font-size: 25px;
+        margin-top: 25px;
     }
 
     .legal-notice {
@@ -654,8 +763,43 @@ nav { /* Drei Elemente als ganzes */
         margin: 25px 30px 60px;
     }
 
+    .collection-main h1 {
+        font-size: clamp(16px, 5.83vw, 28px);
+    }
+
+    .postcard {
+        grid-template-columns: 1fr;
+        aspect-ratio: auto;
+        padding: 20px;
+        gap: 25px;
+    }
+
+    .postcard-fields {
+        padding-right: 0;
+    }
+
+    .postcard-info {
+        border-left: none;
+        border-top: 1px solid var(--black);
+        padding-left: 0;
+        padding-top: 20px;
+    }
+
+    .stamp {
+        width: 20%;
+    }
+
+    .contact-links {
+        margin-top: 20px;
+    }
+
+    .contact-form .send-button {
+        width: 100%;
+        font-size: 20px;
+    }
+
     .legal-notice {
-        padding: 0 20px;
+        padding: 0 25px;
     }
 
     .legal-title {

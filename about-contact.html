@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang=de>
+<html lang=en>
 <head>
     <link rel="stylesheet" href="css/style.css">
     <meta charset="UTF-8">
@@ -12,62 +12,114 @@
 <body>
 <header>
     <a href="index.html" class="logo">
-        <img src ="assets/logo.png" alt="Logo">
-        <p class="logo-text">Museumswebsite</p>
+        <img src="assets/logo.png" alt="Logo">
+        <span class="logo-text">Museumswebsite</span>
     </a>
 
     <nav>
-        <a href="about-contact.html">About me</a>
-        <a href="about-contact.html#titlecontact">Contact</a>
-        <a href="about-contact.html#legalnoticeAbout">Legal notice</a>
+        <div class="nav-group"> <!-- Gruppierung für Mobile -->
+            <a href="about-contact.html">
+                About me
+            </a>
+            <span class="nav-slash" aria-hidden="true">/</span> <!-- wird nicht vorgelesen -->
+            <a href="about-contact.html#titlecontact">
+                Contact
+            </a>
+        </div>
+
+        <a href="about-contact.html#legalnoticeAbt">
+            Legal notice
+        </a>
     </nav>
 </header>
 
-<div class="Abt-Contact">
+<main class="abt-contact">
+    <section class="about-section">
+        <h1>About me</h1>
+        <img class="about-board" src="assets/boardabt.png"
+             alt="Personal introduction with a photo, handwritten notes and souvenir magnets">
 
-    <h1>About me</h1>
+            <p class="visually-hidden">
+                Hi, i'm Laura Wyss. The only thing I love more than travelling, is being creative.
+                It doesn’t even really matter in what form – I love painting, collaging, writing
+                and especially videography.
+            </p>
+    </section>
 
-    <img class=MagnetwandAbout src="assets/board.png" alt="Magnetwand">
+    <section class="contact-section" id="titlecontact">
 
-    <h1 id="titlecontact">Contact</h1>
+        <h2>Contact</h2>
 
-    <button class="send-button">
-        Send
-    </button>
+        <form class="contact-form">
 
-</div>
+            <div class="postcard">
 
-<footer class="ImpressumAbtContact" id="legalnoticeAbout">
+                <div class="postcard-fields">
 
-    <h1 class="Impressumtitle">Legal Notice</h1>
-    <hr class="Linie">
+                    <label for="name">Your full name:</label> <!--for und id verbinden inhalt -->
+                    <input type="text" id="name" name="name" required> <!-- name ist der von mir gewählte Wert des Attributs -->
 
-    <div class="Impressumtext">
+                    <label for="phone">Phone number:</label>
+                    <input type="tel" id="phone" name="phone">
 
-        <h2>Responsible for content</h2>
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email" required>
 
-        <div class="Impressumabtme">
+                    <label for="message">Your message:</label>
+                    <textarea id="message" name="message" rows="5" required></textarea>
 
-            <div class="Daten">
+                </div>
+
+                <div class="postcard-info">
+
+                    <div class="stamp" aria-hidden="true"></div>
+
+                    <div class="contact-links">
+                        <p>Other ways to contact me:</p>
+                        <p>Email: laura.wyss@<wbr>students.fhgr.ch</p>
+                        <p>Instagram: @lauraa.wyy</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <button type="submit" class="send-button">
+                Send
+            </button>
+
+        </form>
+
+    </section>
+</main>
+
+<footer class="legal-notice" id="legalnoticeAbt">
+
+    <h2 class="legal-title">Legal Notice</h2>
+    <hr class="legal-divider">
+
+    <div class="legal-content">
+        <h3>Responsible for content</h3>
+
+        <address class="contact-details">
+
+            <div class="postal-address">
                 Laura Wyss<br>
                 3250 Lyss<br>
                 Schweiz<br>
             </div>
 
-            <div class="contacts">
+            <div class="contact-info">
                 laura.wyss@students.fhgr.ch<br>
                 +41 77 434 29 55
             </div>
+        </address>
 
-        </div>
-
-        <div class="Thiswebsite">
+        <p class="project-notice">
             This website is a school project, created in 2026 by Laura Wyss.
             All content, text and images featured on this website were created by Laura Wyss.
-        </div>
-
+        </p>
     </div>
-
 </footer>
 
 </body>
